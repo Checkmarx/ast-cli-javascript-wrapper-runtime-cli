@@ -227,13 +227,14 @@ jobs:
   #     jira_product_name: JS_RUNTIME_WRAPPER
   #   secrets: inherit
 
-  # dispatch_auto_release:
-  #   name: Update ADO Extension With new Wrapper Version
-  #   if: inputs.dev == false
-  #   needs: notify
-  #   uses: Checkmarx/plugins-release-workflow/.github/workflows/dispatch-workflow.yml@main
-  #   with:
-  #     cli_version: ${{ needs.release.outputs.CLI_VERSION }}
-  #     is_cli_release: false
-  #     is_js_runtime_release: true
-  #   secrets: inherit
+  # Opens the version-update PR in the Azure DevOps extension (waits for approval in the release environment).
+  update-dependent-plugins:
+    name: Update dependent plugins
+    needs: release
+    if: inputs.dev == false
+    permissions:
+      contents: read  # read the published release
+      id-token: write  # for the AWS role (OIDC) in the dispatch workflow
+    uses: Checkmarx/plugins-release-workflow/.github/workflows/dispatch-workflow.yml@84b423985ac73b92847d17dafc6fb18467598863 # main
+    with:
+      tag: ${{ needs.release.outputs.TAG_NAME }}
