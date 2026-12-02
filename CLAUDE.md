@@ -159,7 +159,7 @@ CxWrapper (Main Entry Point)
 - **https-proxy-agent**: ^7.0.6 - Proxy support for HTTPS requests
 - **log4js**: ^6.9.1 - Structured logging
 - **node-fetch**: ^3.3.2 - Fetch API for Node.js
-- **tar**: ^7.5.11 - TAR archive handling
+- **tar**: 8.0.3 - TAR archive handling (requires Node >=22)
 - **unzipper**: ^0.12.3 - ZIP archive extraction
 - **tunnel**: (direct import in AstClient) - HTTPS over HTTP tunneling for proxies (should be added as direct dependency)
 
